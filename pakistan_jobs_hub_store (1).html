@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pakistan Jobs Hub — a simple online shopping storefront demo.">
+  <title>Pakistan Jobs Hub | Online Store</title>
+  <style>
+    :root{--navy:#10243a;--green:#087f5b;--mint:#e9f7f1;--ink:#17212b;--muted:#687684;--line:#e5eaf0;--bg:#f6f8fa}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:#72d6ae}
+    .header-right{display:flex;gap:10px;align-items:center}
+    button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+    .cart-btn{background:#fff;color:var(--navy)} .hero{padding:42px 5%;background:linear-gradient(120deg,#e6f6ef,#f4f8ff);display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center}
+    .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px;color:var(--navy)}
+    .hero p{color:#4e5d69;line-height:1.6;max-width:580px}
+    .hero-art{font-size:90px;text-align:center;background:white;border-radius:24px;padding:22px;box-shadow:0 12px 30px #18334b12}
+    .wrap{padding:28px 5%;max-width:1200px;margin:auto}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+    input,select{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:white;font-size:15px}
+    #search{flex:1;min-width:180px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:10px 0 18px}
+    .section-title h2{margin:0;color:var(--navy)}.hint{font-size:13px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #10243a08;display:flex;flex-direction:column}
+    .pic{height:150px;display:grid;place-items:center;background:var(--mint);font-size:62px}
+    .details{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}
+    .details h3{margin:0;font-size:16px}.desc{font-size:13px;color:var(--muted);line-height:1.45;min-height:36px}
+    .price{font-size:18px;font-weight:800;color:var(--green)}
+    .add{background:var(--green);color:white;width:100%;margin-top:auto}.add:hover{background:#06684b}
+    .notice{margin-top:22px;background:#fff8e7;border:1px solid #f1dfae;padding:14px;border-radius:12px;color:#6d571c;font-size:13px;line-height:1.5}
+    footer{background:var(--navy);color:#dce6ee;padding:25px 5%;text-align:center;font-size:13px;margin-top:25px}
+    .modal{display:none;position:fixed;inset:0;background:#07152299;z-index:5;padding:18px;align-items:center;justify-content:center}
+    .panel{background:white;border-radius:18px;max-width:520px;width:100%;padding:22px;max-height:85vh;overflow:auto}
+    .panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{margin:0}
+    .close{background:#eef2f5;color:#243746}.cart-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .qty{display:flex;gap:6px;align-items:center}.qty button{padding:5px 9px;background:#edf5f1;color:var(--green)}
+    .total{font-weight:800;font-size:18px;text-align:right;margin:18px 0}
+    .checkout{background:var(--navy);color:white;width:100%}
+    .empty{color:var(--muted);padding:20px 0}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+    @media(max-width:480px){header{padding:14px 4%}.brand{font-size:18px}.wrap{padding:22px 4%}.grid{gap:10px}.pic{height:115px;font-size:48px}.details{padding:11px}.details h3{font-size:14px}.desc{font-size:12px}.add{padding:10px 8px}.hero{padding:32px 5%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Pakistan <span>Jobs Hub</span></div>
+    <div class="header-right"><button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Simple shopping.<br>Right from your phone.</h1>
+      <p>Welcome to Pakistan Jobs Hub's online shopping demo. Browse sample products, add items to your cart and try the demo checkout.</p>
+      <a class="btn" href="#products" style="display:inline-block;background:#087f5b;color:white;text-decoration:none">Explore products</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">🛍️📦</div>
+  </section>
+
+  <main class="wrap" id="products">
+    <div class="section-title">
+      <div><h2>Featured products</h2><div class="hint">Sample catalogue • Prices shown in PKR</div></div>
+    </div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
+      <select id="category" onchange="renderProducts()">
+        <option value="All">All categories</option><option>Accessories</option><option>Home</option><option>Stationery</option><option>Tech</option>
+      </select>
+    </div>
+    <div class="grid" id="productGrid"></div>
+    <div class="notice"><strong>Demo notice:</strong> This is a front-end sample website. Products, prices and cart are examples only. It does not accept real payments, place real orders or connect to a delivery service. Replace the sample catalogue and add secure, adult-managed business/payment arrangements before launching a real shop.</div>
+  </main>
+
+  <footer>© 2026 Pakistan Jobs Hub • Online shopping demo<br>Contact: add your business email or WhatsApp number before publishing.</footer>
+
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-label="Shopping cart" onclick="if(event.target===this)closeCart()">
+    <div class="panel">
+      <div class="panel-head"><h2>Your cart</h2><button class="close" onclick="closeCart()">Close</button></div>
+      <div id="cartItems"></div>
+      <div class="total" id="cartTotal">Total: Rs. 0</div>
+      <button class="checkout" onclick="demoCheckout()">Continue (demo only)</button>
+      <p class="hint">No payment or order will be submitted.</p>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {id:1,name:"Classic Water Bottle",category:"Home",price:650,icon:"🧴",desc:"Reusable everyday water bottle."},
+      {id:2,name:"Notebook Set",category:"Stationery",price:450,icon:"📒",desc:"A handy set for notes and planning."},
+      {id:3,name:"Phone Stand",category:"Accessories",price:550,icon:"📱",desc:"Compact stand for hands-free viewing."},
+      {id:4,name:"USB Desk Light",category:"Tech",price:950,icon:"💡",desc:"Small light for a study desk."},
+      {id:5,name:"Canvas Tote Bag",category:"Accessories",price:700,icon:"👜",desc:"Reusable bag for daily essentials."},
+      {id:6,name:"Storage Organizer",category:"Home",price:800,icon:"🧺",desc:"Keep small items neatly arranged."},
+      {id:7,name:"Pen Pack",category:"Stationery",price:300,icon:"🖊️",desc:"Smooth-writing everyday pens."},
+      {id:8,name:"Earphone Case",category:"Tech",price:400,icon:"🎧",desc:"Protective case for small accessories."}
+    ];
+    let cart = [];
+    const money = n => "Rs. " + n.toLocaleString("en-PK");
+    function renderProducts(){
+      const q=document.getElementById("search").value.toLowerCase();
+      const cat=document.getElementById("category").value;
+      const list=products.filter(p=>(cat==="All"||p.category===cat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+      document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+        <article class="card"><div class="pic">${p.icon}</div><div class="details">
+          <h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="hint">${p.category}</div>
+          <div class="price">${money(p.price)}</div><button class="add" onclick="addToCart(${p.id})">Add to cart</button>
+        </div></article>`).join(""):'<p class="empty">No matching products found.</p>';
+    }
+    function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();}
+    function updateCart(){
+      document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+      const box=document.getElementById("cartItems");
+      if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty.</div>';document.getElementById("cartTotal").textContent="Total: Rs. 0";return;}
+      box.innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-row"><div><strong>${p.name}</strong><br>${money(p.price)} each</div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div>`}).join("");
+      const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+      document.getElementById("cartTotal").textContent="Total: "+money(total);
+    }
+    function changeQty(id,d){const x=cart.find(i=>i.id===id);if(!x)return;x.qty+=d;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);updateCart();}
+    function openCart(){updateCart();document.getElementById("cartModal").style.display="flex";}
+    function closeCart(){document.getElementById("cartModal").style.display="none";}
+    function demoCheckout(){alert("This is only a demo. No order or payment was placed.");}
+    renderProducts();updateCart();
+  </script>
+</body>
+</html>
